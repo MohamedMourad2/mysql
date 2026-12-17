@@ -1,0 +1,98 @@
+### 6) insert data
+POST http://localhost:3000/seed
+
+### 2) create product
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{ "ProductName": "Cheese", "Price": 30, "StockQuantity": 10, "SupplierID": 1 }
+
+### 2) all products
+GET http://localhost:3000/products
+
+### 2) product by id
+GET http://localhost:3000/products/1
+
+### 2) update product
+PUT http://localhost:3000/products/4
+Content-Type: application/json
+
+{ "Price": 35 }
+
+### 2) delete product
+DELETE http://localhost:3000/products/4
+
+### 3) create supplier
+POST http://localhost:3000/suppliers
+Content-Type: application/json
+
+{ "SupplierName": "Farm Co", "ContactNumber": "01111111111" }
+
+### 3) all suppliers
+GET http://localhost:3000/suppliers
+
+### 3) update supplier
+PUT http://localhost:3000/suppliers/2
+Content-Type: application/json
+
+{ "ContactNumber": "01222222222" }
+
+### 3) delete supplier
+DELETE http://localhost:3000/suppliers/2
+
+### 4) record sale
+POST http://localhost:3000/sales
+Content-Type: application/json
+
+{ "ProductID": 1, "QuantitySold": 3, "SaleDate": "2025-05-21" }
+
+### 4) all sales
+GET http://localhost:3000/sales
+
+### 4) sales of product
+GET http://localhost:3000/sales/product/1
+
+### 5) add Category
+PATCH http://localhost:3000/db/add-category
+
+### 5) remove Category
+PATCH http://localhost:3000/db/remove-category
+
+### 5) ContactNumber VARCHAR(15)
+PATCH http://localhost:3000/db/contact-number
+
+### 5) ProductName NOT NULL
+PATCH http://localhost:3000/db/product-name-not-null
+
+### 7) Bread price
+PATCH http://localhost:3000/products/bread/price
+
+### 8) delete Eggs
+DELETE http://localhost:3000/products/name/eggs
+
+### 9) total sold
+GET http://localhost:3000/reports/total-sold
+
+### 10) highest stock
+GET http://localhost:3000/reports/highest-stock
+
+### 11) suppliers F
+GET http://localhost:3000/reports/suppliers-f
+
+### 12) never sold
+GET http://localhost:3000/reports/never-sold
+
+### 13) sales with names
+GET http://localhost:3000/reports/sales
+
+### 14) create manager
+POST http://localhost:3000/admin/create-manager
+x-admin-key: admin123
+
+### 15) revoke update
+POST http://localhost:3000/admin/revoke-update
+x-admin-key: admin123
+
+### 16) grant delete
+POST http://localhost:3000/admin/grant-delete
+x-admin-key: admin123
